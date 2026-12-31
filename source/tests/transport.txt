@@ -1,0 +1,25 @@
+# RELAY starts silent. Input-free playback must sound all three layers.
+wait 600
+expect patch 0
+expect running 0
+expect angle 335
+expect grain_hits 0
+expect chords 0
+expect domain_hits 0
+expect peak_db_max -100
+master 4096
+tap PLAY
+wait 50
+expect running 1
+wait 6000
+expect grain_hits >0
+expect domain_hits >0
+expect chords >1
+expect peak_db_min -30
+expect peak_db_max -0.2
+tap PLAY
+wait 150
+expect running 0
+peakreset
+wait 250
+expect peak_db_max -100

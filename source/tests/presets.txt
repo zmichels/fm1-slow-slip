@@ -1,0 +1,46 @@
+# ORBIT mirrors key 3 onto 23 and moves the transect at 9 degrees/sec.
+# Switching to STILL removes both behaviors. With no saves, STILL wraps to RELAY.
+wait 600
+expect patch 0
+expect angle 335
+expect direction 330
+expect trace 0
+turn PRESET 1
+wait 50
+expect patch 1
+expect angle 20
+expect direction 105
+turn PRESET 1
+wait 50
+expect patch 2
+expect offset 10
+expect angle 145
+expect trace 1
+turn PRESET 1
+wait 50
+expect patch 3
+expect trace 0
+expect angle 0
+key 3 down 67
+wait 100
+expect running 1
+expect keymask 0x00800008
+wait 1000
+expect angle >7
+key 3 up
+wait 80
+expect keymask 0
+turn PRESET 1
+wait 60
+expect patch 4
+expect angle 0
+key 3 down 67
+wait 100
+expect keymask 8
+key 3 up
+wait 80
+expect keymask 0
+turn PRESET 1
+wait 60
+expect patch 0
+expect angle 335

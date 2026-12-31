@@ -1,0 +1,45 @@
+# STILL has no ambient loading. Disable LINK to isolate a single held key.
+# Repeat from the same seeded state, with identical landing velocity.
+wait 600
+spin PRESET -1
+wait 50
+expect patch 4
+tap ENV
+spin K3 -50
+wait 50
+tap HOME
+wait 60
+key 7 down 40 0
+wait 80
+expect running 1
+expect keymask 128
+expect grain_hits 1
+wait 1800
+expect pressure7 0
+expect grain_hits 1
+key 7 up
+wait 100
+expect keymask 0
+tap PLAY
+wait 50
+expect running 0
+spin PRESET 1
+spin PRESET -1
+wait 50
+tap ENV
+spin K3 -50
+wait 50
+tap HOME
+wait 60
+key 7 down 40 85
+wait 80
+expect running 1
+expect keymask 128
+expect grain_hits 1
+wait 1800
+expect pressure7 >70
+expect grain_hits >2
+key 7 up
+wait 100
+expect keymask 0
+expect pressure7 0

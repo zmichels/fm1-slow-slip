@@ -1,0 +1,4 @@
+Simulated transfer FM-1_015 to FM-1_971000 passed. 11 reads.
+Simulated transfer FM-1_016 to FM-1_971000 passed. 11 reads.
+Simulated transfer FM-1_970200 to FM-1_971000 passed. 11 reads.
+Simulated transfer ota-FM-1_900 to FM-1_971000 passed. 7 reads.

@@ -1,0 +1,23 @@
+wait 600
+spin PRESET 3
+wait 100
+tap PLAY
+wait 2350
+key 4 down 98 70
+wait 120
+# Compare the plain field with the stress paths on the next view.
+tap SEL
+wait 150
+shot paths.png
+key 4 up
+wait 180
+tap SEL
+tap SEQ
+tap SEQ
+tap SEQ
+spin K1 1
+spin K2 2
+wait 300
+key 7 down 88 60
+wait 180
+shot screen.png

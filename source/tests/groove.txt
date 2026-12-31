@@ -1,0 +1,57 @@
+# Make a one-bar pattern in Still. No slips, no ghost ticks.
+wait 650
+spin PRESET -1
+wait 70
+tap SEQ
+tap SEQ
+tap SEQ
+wait 80
+expect page 9
+expect hat_on 0
+expect groove_on 1
+expect hat_mask 255
+expect comp_mask 255
+spin K1 2
+spin K2 3
+spin K4 -10
+wait 80
+expect hat_on 1
+expect hat_mask 73
+expect comp_mask 170
+tap PLAY
+wait 2400
+expect hat_hits 3
+expect ghost_hits 0
+expect grain_hits 0
+tap SEL
+wait 80
+expect groove_on 0
+expect hat_on 1
+expect trace 0
+expect hat_mask 255
+expect comp_mask 255
+tap SEL
+wait 100
+expect hat_mask 73
+expect comp_mask 170
+spin K4 25
+wait 80
+expect hat_mask 41
+expect comp_mask 178
+key 7 down 80
+wait 60
+expect grain_hits >0
+expect keymask 128
+key 7 up
+spin ALGO 5
+wait 80
+expect sound 5
+expect running 1
+tap SEQ
+wait 100
+expect page 3
+tap HOME
+wait 100
+expect page 0
+expect groove_on 1
+expect hat_on 1

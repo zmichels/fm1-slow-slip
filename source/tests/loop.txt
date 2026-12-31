@@ -1,0 +1,30 @@
+# STILL plays at 90 BPM, one four-beat bar lasts about 2667 ms.
+# Record a delayed gesture. Check its key mask again in the next bar
+# while no hardware key is pressed, then ensure clearing cancels playback.
+wait 600
+spin PRESET -1
+wait 80
+expect patch 4
+expect loop 0
+tap REC
+wait 130
+expect running 1
+expect loop 1
+key 7 down 85 20
+wait 400
+expect keymask 128
+key 7 up
+wait 100
+expect keymask 0
+wait 1930
+expect loop 1
+wait 300
+expect loop 2
+expect keymask 128
+wait 430
+expect keymask 0
+tap REC
+wait 50
+expect loop 0
+wait 2150
+expect keymask 0

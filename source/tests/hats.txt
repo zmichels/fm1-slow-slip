@@ -1,0 +1,62 @@
+# STILL has no automatic loading. SEL changes TRACE until the second SEQ.
+wait 600
+spin PRESET -1
+wait 60
+expect patch 4
+expect hat_on 0
+tap SEL
+wait 40
+expect trace 1
+expect hat_on 0
+tap SEQ
+wait 40
+expect page 3
+tap SEQ
+wait 40
+expect page 8
+tap SEL
+wait 40
+expect hat_on 1
+expect trace 1
+tap SEL
+wait 40
+expect hat_on 0
+tap PLAY
+wait 800
+expect hat_hits 0
+
+# Enable hats while stopped. A layer solo should suppress the hat clock output.
+tap PLAY
+tap SEL
+tap EDIT
+spin K4 1
+wait 60
+expect solo 1
+expect hat_on 1
+tap PLAY
+wait 1200
+expect hat_hits 0
+expect ghost_hits 0
+
+# Three beats at 90 BPM give six eighth notes, with no slips or ghosts.
+spin K4 -1
+wait 2000
+expect solo 0
+expect hat_hits 6
+expect grain_hits 0
+expect ghost_hits 0
+
+# A held key adds ghosts. Changing sound keeps the field and clock running.
+key 7 down 90 80
+wait 1200
+expect grain_hits >0
+expect ghost_hits >0
+spin ALGO 1
+wait 60
+expect sound 1
+expect running 1
+expect keymask 128
+expect hat_on 1
+expect hat_hits >8
+expect ghost_hits >0
+key 7 up

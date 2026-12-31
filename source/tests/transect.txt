@@ -1,0 +1,49 @@
+# On STILL with coupling off, spatial position alone selects the pitched grain.
+wait 600
+spin PRESET -1
+wait 50
+expect patch 4
+tap ENV
+spin K3 -50
+wait 50
+tap HOME
+wait 60
+expect page 0
+expect angle 0
+expect direction 0
+key 7 down 40
+wait 80
+expect running 1
+expect keymask 128
+expect grain_hits 1
+expect grain_note 67
+key 7 up
+wait 100
+expect keymask 0
+# Rotate only the transect to reverse key order. Pitch rises for the same key.
+spin K1 36
+wait 60
+expect angle 180
+expect direction 0
+key 7 down 40
+wait 80
+expect grain_hits 2
+expect grain_note 81
+key 7 up
+wait 100
+expect keymask 0
+# The driving field can be rotated independently of the sampling transect.
+tap GLO
+spin ALGO -1
+tap HOME
+wait 40
+expect direction 355
+expect angle 180
+spin K1 36
+spin K2 35
+wait 40
+expect angle 0
+expect offset 100
+spin K2 -55
+wait 40
+expect offset -100

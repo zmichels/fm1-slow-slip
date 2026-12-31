@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101314">
+<title>Slow Slip · Play the FM-1 in your browser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23242a2b'/%3E%3Cpath d='M5 22L19 14M22 23L35 15M5 28L19 20M22 29L35 21' stroke='%23c6f396' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="description" content="Play a line through a shifting field of stress. Hear individual grains slip, clusters answer and a chord follow the whole field.">
+<meta property="og:title" content="Play Slow Slip · FM-1 dev 2">
+<meta property="og:description" content="Play a line through a shifting field of stress. Hear individual grains slip, clusters answer and a chord follow the whole field.">
+<meta property="og:image" content="https://raw.githubusercontent.com/zmichels/fm1-slow-slip/main/screen.png">
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 16 24 4M2 23 24 11M2 30 24 18M2 37 24 25M28 21 50 9M28 28 50 16M28 35 50 23M28 42 50 30"/></svg>
+<div><div class="label">FM-1 &nbsp;/&nbsp; DEV 2</div><h1>Slow Slip</h1></div></div>
+<div id="bank">
+<div id="sounds" role="group" aria-label="ALGORITHM sounds"></div>
+<button id="hat" aria-pressed="false" title="Toggle the hi-hat and open its four controls"><i></i>Hat</button>
+</div>
+<div class="headActions">
+<button id="bare" aria-pressed="false" aria-label="Panel only" title="Hide the browser guide and key labels"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M15 4v16M6 9h5M6 13h3"/></svg><span>Panel only</span></button>
+<button id="guide"><svg viewBox="0 0 24 24"><path d="M3 4.5C6 3.8 9 4 12 6v14c-3-2-6-2.2-9-1.5zM21 4.5C18 3.8 15 4 12 6v14c3-2 6-2.2 9-1.5z"/></svg>Guide</button>
+<button id="play" aria-keyshortcuts="Space"><span class="icon"></span><span id="verb">Play</span><kbd>Space</kbd></button>
+</div>
+</header>
+<div class="layout">
+<section class="desk" aria-label="FM-1 synthesizer">
+<div class="device"><svg id="panel" viewBox="0 0 1000 640" role="group" aria-label="FM-1 panel"></svg>
+<button id="zoom" title="Enlarge the LCD" aria-label="Enlarge LCD"><canvas width="240" height="240" id="lcd"></canvas></button>
+</div>
+</section>
+<aside>
+<div class="preset">
+<div><small class="label" id="patchId">Preset 01</small><h2 id="patch">Relay</h2></div>
+<div class="arrows"><button id="prev" aria-label="Previous preset" title="Previous preset"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button><button id="next" aria-label="Next preset" title="Next preset"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button></div>
+</div>
+<button id="scope" aria-label="Enlarge LCD" title="Enlarge the LCD"><canvas width="232" height="128" id="field"></canvas><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+<div class="reading"><span id="run">Ready</span><span id="key">G minor pent.</span><span id="tempo">84 BPM</span></div>
+<div class="controls">
+<div class="sub"><span class="label" id="page">Transect</span><span id="pgbtn">Home</span></div>
+<div id="params"></div>
+<p id="hint"></p>
+</div>
+<div class="scales">
+<div class="sub"><span class="label">Layers</span><span id="soloHint">Tap to solo</span></div>
+<div id="layers"></div>
+</div>
+</aside>
+</div>
+<footer><div class="tips"><span><svg viewBox="0 0 24 24"><path d="M5 20a10 10 0 1 1 14 0M12 13l5-6"/></svg>Drag knobs up or down</span><span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14m5-14v14m5-14v14"/></svg>Hold keys to load grains</span></div><div id="status" role="status"></div><button id="reset" title="Reload the selected preset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 2 8"/></svg>Reset preset</button></footer>
+<nav class="resources" aria-label="Firmware resources">
+<span>Browser edition · No FM-1 required</span>
+<a href="https://github.com/zmichels/fm1-slow-slip/releases/tag/dev-2" target="_blank" rel="noopener">Get Slow Slip dev 2 ↗</a>
+<a href="https://github.com/zmichels/fm1-slow-slip#readme" target="_blank" rel="noopener">Controls ↗</a>
+<a href="https://github.com/zmichels/fm1-slow-slip/blob/main/COMPONENTS.md" target="_blank" rel="noopener">Source &amp; credits ↗</a>
+</nav>
+<div id="warning" role="alert" hidden></div>
+</main>
+<dialog id="help">
+<div class="dialoghead"><h2>Playing Slow Slip</h2><button class="close" aria-label="Close guide">×</button></div>
+<h3>Try a different sound</h3>
+<p>Press <b>Play</b> and turn <b>ALGORITHM</b> one click at a time, or click a sound above the panel. Each click changes all three layers while the pressure loop and field keep going. Try Knock and Bloom back to back.</p>
+<div id="soundGuide"></div>
+<h3>Add a soft pulse</h3>
+<p>Click <b>Hat</b> to toggle it and open the controls. On the panel press <b>SEQ</b> twice from HOME, then press <b>SEL</b>. The hat follows tempo. Try an eighth-note pulse with Ghost at zero. Turn Ghost up and hold a key to hear quiet in-between strokes. More slips leave the hat open longer. Air lengthens the tail. Soloing any layer mutes the hat.</p>
+<h3>Give the chord a rhythm</h3>
+<p>Press <b>SEQ</b> three times from HOME for <b>Groove</b>. Try <b>Hat</b> on Skip and <b>Comp</b> on 3+3+2. Listen for the Whole chord pulsing in two long groups and a short one. Comp also shifts the timing and accents of automatic grain notes. Your key strikes still sound immediately.</p>
+<p>Raise <b>Depth</b> to bring out the Comp rhythm. Set <b>Vary</b> to zero for a repeating pattern, then turn it up for small changes each bar. Press <b>SEL</b> here to bypass and restore the groove. Choosing a hat pattern other than Even turns the hat on.</p>
+<p>Start with Even and Free for the original feel. Sound, hat and groove settings are live controls and reset when you reload. The User preset saves in this browser only. Clearing site data can erase it.</p>
+<h3>Load the field</h3>
+<p>Every white tick along the line is a key. The blue end is the lowest key. Pressing a key makes the nearest grain slip. Hold it to keep loading the surrounding rock. The brightest grains are closest to failing.</p>
+<h3>One gesture, three scales</h3>
+<p>Start on <b>Relay</b>. Hold <kbd>R</kbd> and rotate <b>KNOB1</b> on HOME. As the line moves, the very same key reaches new grains. Press <b>SEL</b> to see where stress travels. Hold another key to set off a second chain.</p>
+<ul><li><b>Grain</b> plays individual slips as plucks. Left to right sets pitch and stereo position. Several keys can reach the same grain.</li>
+<li><b>Domain</b> listens across six regions. The strongest burst in each time window gets a bass note if it clears the threshold.</li>
+<li><b>Whole</b> sustains a chord. Overall stress and its left–right balance shift the harmony. Each quadrant feeds one voice.</li></ul>
+<p>Press <b>EDIT</b> to see the six regions. Mix with knobs 1–3 or turn knob 4 to solo. The three colored bars show activity. Click a layer for a solo shortcut, then click it again to restore the mix.</p>
+<h3>Play the panel</h3>
+<p>Click a knob to advance, drag vertically or scroll to turn it. Hold Shift while dragging for fine steps. Focused knobs also accept arrow keys. Use <kbd>Space</kbd> for play and pause. The letters and numbers on the keycaps are playable shortcuts. <b>Panel only</b> hides the extra labels and readouts to try the layout by itself.</p>
+<p>Strike lower on a key for more velocity. Drag down to add pressure on the first 20 keys. The top seven sense the initial strike only. Drag sideways to sweep across keys. Use multi-touch or the keyboard to hold several.</p>
+<div id="table"></div>
+<p>On <b>GLO</b> only, <b>ALGORITHM</b> rotates the direction of loading and transfer independently of the line. <b>OCT±</b> changes register. <b>SELECT</b> cycles pages. <b>MASTER</b> sets volume.</p>
+<h3>Loop a force, hear it evolve</h3>
+<p>Tap <b>REC</b> and play for four beats. The pressure pattern repeats over a changing field. Turn the line to send that rhythm through different grains. Tap REC again to clear. Pause freezes the clock. <b>SAVE</b> replaces one local USER preset, including the seed and mix. Loops and live stress stay temporary.</p>
+<h3>Five starting points</h3>
+<p><b>Relay</b> for cascades, <b>Creep</b> for long quiet gaps, <b>Rift</b> for tight bursts, <b>Orbit</b> for a sweeping mirrored line, <b>Still</b> for playing by hand with background loading at zero. Changing presets or seed resets the field and loop.</p>
+<p class="fine">A stylized experiment in stress transfer. The panel, host simulator and LCD use <a href="https://github.com/tidelands/fm1-base/tree/97bb325e54d1f5a2187228956a350a2416f1c9f7" target="_blank" rel="noopener">fm1-base</a> (MPL-2.0). Barlow by the Barlow Project Authors (OFL 1.1). No connection to the physical synth.</p>
+</dialog>
+<dialog id="magnify"><div class="dialoghead"><h2>FM-1 display</h2><button class="close" aria-label="Close display">×</button></div><canvas id="large" width="240" height="240"></canvas><p>Play the letter and number keys. Esc closes this view.</p></dialog>
+<script type="module">
+__PANEL__
+__APP__
+</script>
+<!-- __NOTICES__ -->
+</body></html>

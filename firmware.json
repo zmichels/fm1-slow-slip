@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "slip",
+  "name": "Slow Slip",
+  "author": "zmichels",
+  "license": "MPL-2.0",
+  "tagline": "Play a moving transect through a stress field",
+  "description": "Press into a field of 120 grains and hear the response at three scales. A small slip plucks a note, a busy region plays bass and the whole field voices a chord. Record four beats of pressure, move the keyboard across the field and hear the same gesture take a different path.",
+  "tags": ["synth", "ambient", "generative", "experimental"],
+  "install": "https://github.com/zmichels/fm1-slow-slip/blob/main/INSTALL.md",
+  "site": "https://zmichels.github.io/fm1-slow-slip/",
+  "source": "https://github.com/zmichels/fm1-slow-slip",
+  "screenshot": "screen.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "velocity", "pressure", "screen-reader"]
+  },
+  "credits": "Built on fm1-base and felucca-bsp. See COMPONENTS.md for credits, licenses and build instructions."
+}

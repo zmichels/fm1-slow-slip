@@ -1,0 +1,15 @@
+name = "SLIP"
+# Private development ID FM-1_971000. No public prefix has been reserved.
+id_prefix = "FM-1_9710"
+usb_manufacturer = "RHEO"
+usb_product = "Slow Slip FM-1"
+o2 = ["field.c", "synth.c"]
+ble = false
+usb_audio_in = true
+usb_audio_out = false
+usb_serial = true
+audio_aside = true
+stack_check = true
+# This fm1-base revision emits the stack checker's input only in IR mode.
+ir_pass = "identity_ir.py"
+tagline = "Play a moving transect through a stress field"

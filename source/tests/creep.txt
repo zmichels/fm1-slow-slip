@@ -1,0 +1,13 @@
+# Creep leaves space but should not relax into a drone with no ruptures.
+wait 600
+spin PRESET 1
+wait 50
+expect patch 1
+tap PLAY
+wait 12000
+expect grain_hits >1
+expect grain_hits <45
+expect domain_hits >0
+expect chords >1
+expect peak_db_min -36
+expect peak_db_max -0.2

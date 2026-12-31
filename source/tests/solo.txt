@@ -1,0 +1,50 @@
+# Each solo starts with a fresh RELAY patch. The whole layer updates chord
+# state even in grain/domain solos. Isolate its output in the third run.
+wait 600
+tap EDIT
+wait 80
+expect page 2
+spin K4 1
+wait 60
+expect solo 1
+tap PLAY
+wait 3600
+expect grain_hits >0
+expect domain_hits 0
+expect peak_db_min -45
+tap PLAY
+spin PRESET 1
+spin PRESET -1
+wait 80
+expect grain_hits 0
+expect domain_hits 0
+spin K4 2
+wait 60
+expect solo 2
+peakreset
+tap PLAY
+wait 5000
+expect grain_hits 0
+expect domain_hits >0
+expect peak_db_min -45
+tap PLAY
+spin PRESET 1
+spin PRESET -1
+wait 80
+expect grain_hits 0
+expect domain_hits 0
+spin K4 3
+wait 60
+expect solo 3
+peakreset
+tap PLAY
+wait 3600
+expect grain_hits 0
+expect domain_hits 0
+expect chords >1
+expect peak_db_min -45
+spin K4 -3
+wait 4000
+expect solo 0
+expect grain_hits >0
+expect domain_hits >0
